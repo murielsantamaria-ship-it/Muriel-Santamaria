@@ -1,0 +1,6 @@
+{
+  "name": "EMSA Clic — Centro de Capacitación",
+  "description": "Biblioteca virtual pública y centro de capacitación de Electrónica Médica (EMSA) con manuales de ultrasonido, protocolos de limpieza, guías de elastografía y acceso por código QR.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

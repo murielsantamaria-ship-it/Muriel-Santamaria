@@ -1,0 +1,174 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EMSA Clic — Código QR Escaneable</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="1a79b0bea0ecb069===../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'azul-oscuro': '#0067FF',
+        'azul-claro': '#49A3FF',
+        'gris-claro': '#EBEDF0',
+        'gris-oscuro': '#B0B7C4',
+        'blanco': '#FFFFFF',
+        'negro': '#232C38',
+        'light-primary': '#0067FF',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#49A3FF',
+        'light-on-secondary': '#232C38',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#232C38',
+        'light-surface-container': '#EBEDF0',
+        'light-on-surface-container': '#232C38',
+        'light-outline': '#B0B7C4',
+        'light-on-surface-variant': '#232C38',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Mulish"', 'sans-serif'],
+        'headline': ['"Mulish"', 'sans-serif'],
+        'title': ['"Mulish"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&amp;family=Mulish:wght@700;800&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    #qr-large svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased m-0 p-0">
+
+  <article class="w-full max-w-[360px] bg-light-surface border border-light-outline/60 rounded-xl overflow-hidden shadow-md flex flex-col">
+
+    <!-- Cabecera azul con logo oficial -->
+    <header class="bg-light-primary px-gutter-lg py-gutter-md flex flex-col items-center gap-gutter-xs text-center">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDF3c8hxARO1x19fb0KMRqHIQGkzyzRukxDjRssrEZAKYUCpW5DP8xAvFyz2JhBex59HIwnFTD61I28KA8ApeWK3URMC5WJFoVHnusXPx4rbw_HcCsYWdLG4_wPOVkUUGgCDilL1gC1vsaxAkW1V6qeNrxBYI1vqz5X9DnLe5_KRAJ8nCx8JfPw-ckWblFVnUirsolAFrnc0SglR9nQHiDbFPIg3frMPqkXR6jwCf_jBAfGo3-d_CioXw" alt="Electrónica Médica 50 Años" class="h-7 w-auto object-contain" data-stitch-original-src="a8bf94508dd4abcb===../uploads/0-2-c4fc4b.png">
+      <h1 class="font-display text-headline-md text-light-on-primary pt-gutter-xs" data-design-text-token="headline-md">EMSA Clic</h1>
+      <p class="font-body text-label-sm text-light-on-primary" data-design-text-token="label-sm">Biblioteca Virtual y Centro de Capacitación</p>
+    </header>
+
+    <!-- Bloque QR grande para escanear -->
+    <div class="p-gutter-lg flex flex-col items-center gap-gutter-md bg-light-surface">
+      <div class="w-56 h-56 p-gutter-md bg-light-surface rounded-lg border-2 border-light-primary/20 shadow-sm flex items-center justify-center">
+        <div id="qr-large" class="w-full h-full" aria-label="Código QR escaneable de EMSA Clic"></div>
+      </div>
+
+      <div class="flex flex-col items-center gap-gutter-xs text-center">
+        <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface-container font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-light-primary text-[16px]" aria-hidden="true">qr_code_scanner</span>
+          <span>Escanea con tu celular · Sin cuenta</span>
+        </span>
+        <p id="qr-target-url" class="font-mono text-mono-sm text-light-on-surface pt-gutter-xs break-all" data-design-text-token="mono-sm">https://emsaclic.emsa.mx</p>
+      </div>
+    </div>
+
+    <!-- Pie informativo -->
+    <footer class="bg-light-surface-container px-gutter-md py-gutter-sm text-center border-t border-light-outline/40">
+      <p class="font-body text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+        Manuales · Limpieza · Elastografía y Grasa Hepática
+      </p>
+    </footer>
+
+  </article>
+
+  <script>
+    (function () {
+      var publicUrl = (window.location.protocol === 'http:' || window.location.protocol === 'https:')
+        ? window.location.href.replace(/\/html\/TarjetaQR\.html.*$/, '/screens/inicio-v2/InicioV2.html')
+        : 'https://emsaclic.emsa.mx';
+
+      var urlLabel = document.getElementById('qr-target-url');
+      if (urlLabel) urlLabel.textContent = publicUrl;
+
+      var container = document.getElementById('qr-large');
+      if (container && typeof qrcode !== 'undefined') {
+        try {
+          var qr = qrcode(0, 'M');
+          qr.addData(publicUrl);
+          qr.make();
+          container.innerHTML = qr.createSvgTag({ scalable: true, margin: 0 });
+          var svg = container.querySelector('svg');
+          if (svg) {
+            svg.querySelectorAll('path').forEach(function (p) {
+              if (p.getAttribute('fill') === '#000000' || p.getAttribute('fill') === 'black') {
+                p.setAttribute('fill', '#232C38');
+              }
+            });
+          }
+        } catch (e) {}
+      }
+    })();
+  </script>
+
+
+</body></html>
